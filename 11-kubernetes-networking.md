@@ -18,8 +18,14 @@ A CNI plugin makes that true. Pods come and go and their IPs change, so you put 
 | ExternalName | Inside | Only a DNS alias to an outside name |
 | Headless (`clusterIP: None`) | Inside | DNS returns the pod IPs. Used by databases in StatefulSets |
 
-```text
-user -> load balancer -> ingress controller -> Service -> pod
+```mermaid
+flowchart LR
+    U[User] --> LB[Load balancer] --> IC[Ingress controller]
+    IC -- "/" --> S1[Service web]
+    IC -- "/api" --> S2[Service api]
+    S1 --> P1[Pod]
+    S1 --> P2[Pod]
+    S2 --> P3[Pod]
 ```
 
 An Ingress routes HTTP by host and path, so many apps share one load balancer. The Ingress object is only a set of rules. An ingress controller, such as Traefik or HAProxy, has to be installed to act on them. Gateway API is the newer replacement for Ingress.

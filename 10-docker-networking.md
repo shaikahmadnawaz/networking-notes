@@ -4,8 +4,20 @@
 
 Each container gets its own network namespace: its own interfaces, IP address, routes and ports. A virtual cable (veth pair) links it to a bridge on the host, which works like a switch.
 
-```text
-container eth0 --- veth --- bridge (docker0) --- NAT --- host's network card
+```mermaid
+flowchart LR
+    subgraph host [Docker host]
+        subgraph c1 [Container web]
+            E1[eth0]
+        end
+        subgraph c2 [Container api]
+            E2[eth0]
+        end
+        E1 -- veth pair --- BR[Bridge]
+        E2 -- veth pair --- BR
+        BR -- NAT --- N[Host network card]
+    end
+    N --- L((Network))
 ```
 
 | Driver | What it does | Use it for |

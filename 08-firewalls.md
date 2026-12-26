@@ -24,6 +24,15 @@ A typical three-tier setup, where each tier accepts traffic only from the one be
 
 Using a group as the source instead of an IP means new servers are covered automatically.
 
+```mermaid
+flowchart LR
+    I((Internet)) -- 443 --> LB[Load balancer]
+    LB -- 8080 --> App[App servers]
+    App -- 5432 --> DB[(Database)]
+    I -. blocked .-> App
+    I -. blocked .-> DB
+```
+
 | Term | Meaning |
 |---|---|
 | Bastion, jump host | The one machine you SSH through to reach private ones |

@@ -4,6 +4,19 @@
 
 A proxy sits in the middle, takes a request and makes it again on someone's behalf. What matters is whose side it is on.
 
+```mermaid
+flowchart LR
+    subgraph office [Your company]
+        U1[Laptop] --> F[Forward proxy]
+        U2[Laptop] --> F
+    end
+    subgraph site [The website]
+        R[Reverse proxy] --> A1[App 1]
+        R --> A2[App 2]
+    end
+    F --> I((Internet)) --> R
+```
+
 | | Forward proxy | Reverse proxy |
 |---|---|---|
 | Works for | Clients | Servers |

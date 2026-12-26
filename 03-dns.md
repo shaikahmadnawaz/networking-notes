@@ -6,12 +6,21 @@ DNS turns names into addresses. It is a tree of servers, and each level only kno
 
 What happens when nothing is cached:
 
-```text
-your machine -> resolver (your ISP, 1.1.1.1, 8.8.8.8, the cloud's own)
-resolver     -> root server            "who handles .com?"
-resolver     -> .com server            "who handles example.com?"
-resolver     -> example.com's server   "what is www.example.com?"
-resolver     -> your machine           the answer, cached for its TTL
+```mermaid
+sequenceDiagram
+    participant Y as Your machine
+    participant R as Resolver
+    participant Root as Root server
+    participant T as .com server
+    participant A as example.com's server
+    Y->>R: Address of www.example.com?
+    R->>Root: Who handles .com?
+    Root-->>R: Ask the .com server
+    R->>T: Who handles example.com?
+    T-->>R: Ask example.com's server
+    R->>A: What is www.example.com?
+    A-->>R: 203.0.113.10
+    R-->>Y: 203.0.113.10 (cached for its TTL)
 ```
 
 Your machine asks one recursive question ("find me the answer"). The resolver then makes several iterative ones ("who should I ask next?"). The server that holds the real records is the authoritative server.

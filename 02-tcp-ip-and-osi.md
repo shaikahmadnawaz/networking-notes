@@ -14,11 +14,14 @@ IP gets a packet to the right machine. TCP or UDP gets it to the right program, 
 
 The three-way handshake opens a TCP connection:
 
-```text
-client                 server
-  |------- SYN -------->|     can we talk?
-  |<---- SYN, ACK ------|     yes, can you hear me?
-  |------- ACK -------->|     yes
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: SYN (can we talk?)
+    S->>C: SYN, ACK (yes, can you hear me?)
+    C->>S: ACK (yes)
+    Note over C,S: Connection is open
 ```
 
 Closing normally takes four messages, because each side sends its own FIN and gets an ACK. RST ends a connection at once.

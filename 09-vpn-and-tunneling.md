@@ -31,6 +31,17 @@ For reaching one port you often need only SSH:
 | `-R` remote | A port on the server leads back to you | Show your local app to someone |
 | `-D` dynamic | Makes a SOCKS proxy on your machine | Browse as if from the server |
 
+```mermaid
+flowchart LR
+    subgraph laptop [Your laptop]
+        C[psql] --> P[localhost:5433]
+    end
+    subgraph private [Private network]
+        B[Bastion] --> D[(db.internal:5432)]
+    end
+    P == encrypted SSH ==> B
+```
+
 ## Commands
 
 ```bash

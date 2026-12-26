@@ -8,6 +8,21 @@ A CDN keeps copies of your content on servers around the world, so users get it 
 2. If the edge has a fresh copy, it answers. That is a cache hit.
 3. If not, it fetches the content from your server (the origin), keeps a copy and answers. That is a miss.
 
+```mermaid
+sequenceDiagram
+    participant U as Users nearby
+    participant E as Nearby edge
+    participant O as Your origin
+    Note over U,E: First request
+    U->>E: GET /app.js
+    E->>O: Miss, so fetch it
+    O-->>E: app.js
+    E-->>U: app.js (slower)
+    Note over U,E: Next request, from anyone nearby
+    U->>E: GET /app.js
+    E-->>U: app.js from the cache (fast)
+```
+
 | Good to cache | Do not cache in a shared cache |
 |---|---|
 | Images, CSS, JavaScript, fonts | Account pages, carts |

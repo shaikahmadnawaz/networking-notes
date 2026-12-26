@@ -4,6 +4,14 @@
 
 A load balancer is one address in front of several servers. It spreads the work, and it stops sending traffic to servers that fail.
 
+```mermaid
+flowchart LR
+    U[Users] --> LB[Load balancer]
+    LB --> A["Server A<br>healthy"]
+    LB --> B["Server B<br>healthy"]
+    LB -.-x C["Server C<br>failed its check,<br>gets no traffic"]
+```
+
 | | Layer 4 | Layer 7 |
 |---|---|---|
 | Sees | IPs and ports | Host, path, headers, cookies |
