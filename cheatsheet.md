@@ -33,7 +33,7 @@ getent hosts example.com          # what programs see
 
 ### [HTTP](04-http-and-https.md)
 
-401 not logged in · 403 not allowed · 404 not found · 429 too many · 500 app failed · 502 bad answer from the app · 503 nobody available · 504 app too slow
+401 not logged in · 403 not allowed · 404 not found · 429 too many · 500 app failed · 502 bad answer from the app · 503 no server available · 504 app too slow
 
 ```bash
 curl -v https://host

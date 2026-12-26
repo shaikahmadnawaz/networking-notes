@@ -8,7 +8,7 @@ Kubernetes expects three things from the network:
 - Pods can reach each other on any node without NAT.
 - Containers in the same pod share one IP and talk over `localhost`.
 
-A CNI plugin makes that true. Pods come and go and their IPs change, so you put a Service in front of them: a stable name and IP that spreads traffic over the pods matching its selector.
+A CNI plugin provides this. Pods come and go and their IPs change, so you put a Service in front of them: a stable name and IP that spreads traffic over the pods matching its selector.
 
 | Service type | Reachable from | Notes |
 |---|---|---|
@@ -44,7 +44,7 @@ A Service IP does not belong to any machine. kube-proxy writes rules on every no
 |---|---|
 | Flannel | Simple. No network policies on its own |
 | Calico | Network policies, can route without an overlay |
-| Cilium | Uses eBPF, strong policies and visibility |
+| Cilium | Uses eBPF. Its policies can also filter HTTP requests |
 | AWS VPC CNI | Pods get real VPC addresses |
 
 Between nodes, a plugin either wraps packets (overlay, for example VXLAN) or tells the routers where pod ranges live (for example with BGP).

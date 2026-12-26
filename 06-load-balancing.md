@@ -30,7 +30,7 @@ flowchart LR
 | Least response time | The quickest server | Speeds differ |
 | Random | Any | Very many servers |
 
-A health check asks each server "are you well?" every few seconds. After several failures the server is taken out, and after several successes it is put back.
+A health check tests each server every few seconds. After several failures the server is taken out, and after several successes it is put back.
 
 | Check | Proves |
 |---|---|
@@ -103,7 +103,7 @@ for i in 1 2 3 4; do curl -s localhost:8080; done     # A and B take turns
 kill $A ; sleep 1
 for i in 1 2 3 4; do curl -s localhost:8080; done     # only B, and no errors
 kill $B ; sleep 1
-curl -sI localhost:8080 | head -1                     # 502: nobody left
+curl -sI localhost:8080 | head -1                     # 502: no server left
 ```
 
 ## Quiz

@@ -80,7 +80,7 @@ networks:
 - An app that listens on 127.0.0.1 inside a container cannot be reached, even with `-p`. It has to listen on 0.0.0.0.
 - Between containers use the container's port, not the published one: `db:5432`, whatever the host port is.
 - `-p 5432:5432` opens the port on every interface of the host and bypasses ufw. Add `127.0.0.1:` if only you need it.
-- `EXPOSE` in a Dockerfile publishes nothing. It is documentation.
+- `EXPOSE` in a Dockerfile only documents the port. You still need `-p` to publish it.
 - "Port is already allocated" means another container or program has it. Look with `docker ps` or `ss -tlnp`.
 - Container IPs change when containers are recreated. Do not write them into config files.
 

@@ -88,7 +88,7 @@ ip route get 10.0.1.5                    # does this go through wg0?
 - In `-L 5433:db.internal:5432`, the name `db.internal` is looked up on the bastion, not on your machine.
 - A remote forward listens only on the server's own localhost unless `GatewayPorts` is enabled there.
 - `ssh -f` can go to the background before a remote forward is ready, or even if it failed. Add `-o ExitOnForwardFailure=yes` and it waits, and stops with an error if the port cannot be opened.
-- A VPN moves your trust to whoever runs it. They can see what your internet provider would have seen.
+- Whoever runs the VPN can see what your internet provider would have seen.
 - On AWS, Session Manager can replace a bastion, so you do not need to open port 22 at all.
 
 ## Lab

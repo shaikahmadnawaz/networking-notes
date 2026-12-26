@@ -52,7 +52,7 @@ HTTPS is HTTP inside TLS. TLS hides the content, detects changes, and proves you
 3. The client checks the name, the dates and that a CA it trusts signed it.
 4. Both sides work out a shared key, and everything after that uses fast symmetric encryption.
 
-### Headers worth knowing
+### Common headers
 
 | Header | Does |
 |---|---|
@@ -91,7 +91,6 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null 2>/
 - `curl -k` skips the certificate check. Use it to test, never in a script that matters.
 - A site can work in a browser and fail in `curl` or an app because the server does not send its intermediate certificate. Browsers often fetch or remember it themselves.
 - Browsers can keep a 301 for a long time. Use 302 until you are sure.
-- 401 is about who you are, 403 is about what you may do.
 
 ## Lab
 

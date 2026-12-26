@@ -44,7 +44,7 @@ A connection is identified by five things: protocol, source IP, source port, des
 |---|---|
 | 0 to 1023 | Well known. Normally needs root on Linux |
 | 1024 to 49151 | Registered |
-| 49152 to 65535 | Dynamic. Linux actually uses 32768 to 60999 by default for outgoing connections |
+| 49152 to 65535 | Dynamic. Linux uses 32768 to 60999 by default for outgoing connections |
 
 | Port | Service | Port | Service |
 |---|---|---|---|

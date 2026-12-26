@@ -70,7 +70,7 @@ nslookup example.com              # also works on Windows
 
 ## Gotchas
 
-- "DNS propagation" is mostly old answers waiting for their TTL to run out. Nothing is being pushed anywhere.
+- "DNS propagation" is mostly old answers waiting for their TTL to run out, so you cannot speed it up from your side.
 - Before moving a site, lower the TTL (for example to 60) at least one old TTL in advance. Raise it again afterwards.
 - "Not found" is cached too. If you look a name up before creating it, you may have to wait.
 - A CNAME cannot sit at the root of a domain (`example.com`) next to its NS and SOA records. Providers offer ALIAS or flattening for this.

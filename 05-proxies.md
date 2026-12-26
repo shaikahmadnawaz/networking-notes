@@ -2,7 +2,7 @@
 
 ## Recall
 
-A proxy sits in the middle, takes a request and makes it again on someone's behalf. What matters is whose side it is on.
+A proxy sits in the middle, takes a request and makes it again on someone's behalf. A forward proxy does this for clients, a reverse proxy for servers.
 
 ```mermaid
 flowchart LR

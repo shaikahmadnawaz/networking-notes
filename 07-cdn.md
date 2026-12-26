@@ -2,7 +2,7 @@
 
 ## Recall
 
-A CDN keeps copies of your content on servers around the world, so users get it from one nearby. Distance costs time: a round trip between India and the US takes around 200 ms, and loading a page needs several.
+A CDN keeps copies of your content on servers around the world, so users get it from one nearby. A round trip between India and the US takes around 200 ms, and loading a page needs several of them.
 
 1. The user is sent to a nearby edge server, through DNS or anycast (many locations sharing one IP).
 2. If the edge has a fresh copy, it answers. That is a cache hit.
@@ -66,7 +66,7 @@ aws cloudfront create-invalidation --distribution-id ID --paths '/index.html'
 ## Gotchas
 
 - Change the file name instead of purging. `app.3f9a.js` is a new address, so nobody can get an old copy. Purging clears the CDN but not users' browsers.
-- Caching a page that contains one user's data shows it to others. This is the most serious CDN mistake there is.
+- Caching a page that contains one user's data shows it to other users. Mark such pages `private, no-store`.
 - Query strings and cookies can be part of the cache key. If `?utm_source=x` counts, every campaign link is a separate miss.
 - If the origin's IP is public, attackers can go around the CDN. Allow only the CDN's addresses to reach it.
 - CloudFront needs its certificate in `us-east-1`, wherever your servers are.
@@ -106,7 +106,7 @@ curl -si localhost:8080/app.v2.js | grep -E 'X-Cache|version'   # new name, new 
 sleep 11
 curl -si localhost:8080/app.js | grep -E 'X-Cache|version'      # EXPIRED, now version 2
 kill $ORIGIN ; sleep 11
-curl -si localhost:8080/app.js | grep -E 'X-Cache|version'      # STALE: origin is down, users are not
+curl -si localhost:8080/app.js | grep -E 'X-Cache|version'      # STALE: old copy served while the origin is down
 ```
 
 ## Quiz

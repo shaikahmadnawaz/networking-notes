@@ -70,7 +70,7 @@ aws ec2 authorize-security-group-ingress --group-id sg-123 --protocol tcp --port
 
 ## Gotchas
 
-- **Allow SSH before you turn a firewall on.** Otherwise your remote session is the first thing it blocks.
+- **Allow SSH before you turn a firewall on.** Otherwise you can lock yourself out of a remote server.
 - In iptables the first matching rule wins, so an ALLOW placed after a DROP does nothing. `-A` adds to the end, `-I` to the start.
 - iptables rules are lost at reboot unless you save them, for example with `iptables-persistent`.
 - Ports published by Docker bypass ufw, because Docker writes its own rules. Publish to `127.0.0.1` if the port should not be public.
