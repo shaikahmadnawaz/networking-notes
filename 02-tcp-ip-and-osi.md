@@ -62,6 +62,14 @@ A connection is identified by five things: protocol, source IP, source port, des
 | TIME-WAIT | Closed here, kept for a short while for late packets. Normal |
 | CLOSE-WAIT | The other side closed, this program has not. Many of these point to a bug in the program |
 
+### ARP: from IP address to MAC address
+
+On one network, frames are delivered by MAC address, so a machine must first find out which MAC address belongs to an IP. It asks everyone, "Who has 192.168.1.20?", and the owner answers. The answer is kept in the ARP table for a short time.
+
+If the target is in another subnet, the machine asks for the MAC address of its default gateway instead. So on a trip through several routers the MAC addresses change at every hop, while the IP addresses stay the same (unless NAT changes them).
+
+IPv6 does the same job with Neighbor Discovery instead of ARP.
+
 ## Commands
 
 ```bash
@@ -72,6 +80,8 @@ nc -zv host 443                   # does this port accept a connection?
 nc -l 9000                        # listen on a port, for testing
 traceroute host                   # routers on the way (tracert on Windows)
 tcpdump -ni any port 443          # watch packets
+ip neigh                          # ARP table: IP, MAC address, state (arp -a on Windows and macOS)
+tcpdump -ni eth0 arp              # watch ARP questions and answers
 ```
 
 ## Gotchas
@@ -80,6 +90,8 @@ tcpdump -ni any port 443          # watch packets
 - A TCP and a UDP service can both use port 53, because the protocol is part of the address.
 - `ping` uses ICMP, which has no ports. It tells you nothing about whether a service is up.
 - DNS mostly uses UDP, but switches to TCP for large answers. A firewall that allows only UDP 53 causes failures that come and go.
+- `FAILED` or `INCOMPLETE` in `ip neigh` means nobody answered: the machine is off, on another network, or the address is wrong. "No route to host" for a machine in your own subnet is often this.
+- Two machines with the same IP both answer ARP, so connections work and break at random.
 - A small `ping` works but large transfers hang: suspect an MTU problem, common with VPNs.
 
 ## Lab
@@ -97,6 +109,9 @@ echo hello | nc -N 127.0.0.1 9000
 sleep 1
 cat /tmp/cap.txt                      # [S], [S.], [.] is the handshake
 nc -zv 127.0.0.1 9001                 # nothing listens here: refused
+
+ip r                                  # the default gateway
+ip neigh                              # and its MAC address, found with ARP
 ```
 
 In `tcpdump`, `S` is SYN, `.` is ACK, `P` is data being pushed and `F` is FIN.
@@ -131,6 +146,11 @@ The clients hung up but the application never closed its side. Look for a connec
 <details><summary>6. What happens when you open https://example.com in a browser?</summary>
 
 DNS turns the name into an IP, TCP connects to port 443, TLS checks the certificate and agrees on keys, the browser sends an HTTP request, and the server responds. With HTTP/3, QUIC over UDP replaces the TCP and TLS steps.
+</details>
+
+<details><summary>7. What is ARP for?</summary>
+
+It finds the MAC address that belongs to an IP address on the same network. For addresses outside the subnet, the machine looks up its gateway's MAC address.
 </details>
 
 ---
