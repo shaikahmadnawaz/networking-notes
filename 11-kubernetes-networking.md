@@ -202,4 +202,4 @@ It creates the pod's network interface, gives it an IP, and sets up the routes s
 
 ---
 
-[Previous: Docker networking](10-docker-networking.md) · [Home](README.md) · [Cheatsheet](cheatsheet.md)
+[Previous: Docker networking](10-docker-networking.md) · [Home](README.md) · [Next: Cloud networking](12-cloud-networking.md)
