@@ -20,6 +20,8 @@ Private: `10.0.0.0/8` · `172.16.0.0/12` · `192.168.0.0/16`
 
 Handshake: SYN, SYN-ACK, ACK
 
+ARP finds the MAC address for an IP in your subnet, or the gateway's for anything else: `ip neigh`
+
 ### [DNS](03-dns.md)
 
 A = IPv4 · AAAA = IPv6 · CNAME = alias · MX = mail · TXT = verification · NS = name servers · PTR = reverse
@@ -89,6 +91,12 @@ kubectl get svc,endpointslices,ingress
 kubectl port-forward svc/web 8080:80
 kubectl run tmp --rm -it --image=busybox --restart=Never -- sh
 ```
+
+### [Cloud](12-cloud-networking.md)
+
+Public subnet = route to an internet gateway · Private = route to a NAT gateway · The NAT gateway sits in a public subnet
+
+Reachable from outside needs: public IP, route, security group, network ACL. The most specific route wins. Peering is not transitive.
 
 ### When something does not connect
 
