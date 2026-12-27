@@ -34,7 +34,7 @@ With five minutes left before an interview, read the [cheatsheet](cheatsheet.md)
 | | Cloud | |
 | 12 | [Cloud networking](12-cloud-networking.md) | VPCs, public and private subnets, NAT gateways, peering |
 
-For Linux itself, see [linux-notes](https://github.com/shaikahmadnawaz/linux-notes).
+For Linux itself, see [linux-notes](https://github.com/shaikahmadnawaz/linux-notes). For containers, see [docker-notes](https://github.com/shaikahmadnawaz/docker-notes).
 
 ## Lab machine
 
